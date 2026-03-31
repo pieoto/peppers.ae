@@ -1,0 +1,1460 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="Screenshot 2026-03-31 152713.png">
+    <title>PEPPERS — The OG Buttermilk Fried Chicken in Dubai</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&family=Permanent+Marker&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --red: #E8001C;
+            --red-dark: #B0001A;
+            --red-bright: #FF1A35;
+            --cream: #F5EFE0;
+            --black: #0A0A0A;
+            --charcoal: #151515;
+            --dark-gray: #1E1E1E;
+            --white: #FFFFFF;
+            --text-muted: #888;
+        }
+
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--black);
+            color: var(--white);
+            overflow-x: hidden;
+            cursor: none;
+        }
+
+        /* Custom cursor */
+        .cursor {
+            position: fixed;
+            width: 12px;
+            height: 12px;
+            background: var(--red);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+            transition: transform 0.1s, width 0.2s, height 0.2s;
+            mix-blend-mode: normal;
+        }
+
+        .cursor-ring {
+            position: fixed;
+            width: 36px;
+            height: 36px;
+            border: 2px solid rgba(232, 0, 28, 0.5);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9998;
+            transform: translate(-50%, -50%);
+            transition: transform 0.15s ease, width 0.3s, height 0.3s;
+        }
+
+        body:hover .cursor {
+            opacity: 1;
+        }
+
+        /* NAV */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px 60px;
+            background: linear-gradient(to bottom, rgba(10, 10, 10, 0.95), transparent);
+            transition: background 0.3s;
+        }
+
+        nav.scrolled {
+            background: rgba(10, 10, 10, 0.97);
+            border-bottom: 1px solid rgba(232, 0, 28, 0.2);
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+        }
+
+        .nav-logo img {
+            height: 38px;
+            width: auto;
+            /* Logo has red bg — blend into the dark nav seamlessly */
+            border-radius: 4px;
+            /* Slight shadow so white text stays legible against dark nav */
+            filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.5));
+            transition: transform 0.2s;
+        }
+
+        .nav-logo img:hover {
+            transform: scale(1.04);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--red);
+        }
+
+        .nav-cta {
+            background: var(--red);
+            color: var(--white) !important;
+            padding: 10px 24px;
+            font-weight: 700 !important;
+            letter-spacing: 2px;
+            clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+            transition: background 0.2s !important;
+        }
+
+        .nav-cta:hover {
+            background: var(--red-bright) !important;
+            color: var(--white) !important;
+        }
+
+        /* HERO */
+        .hero {
+            height: 100vh;
+            min-height: 700px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(ellipse at 70% 50%, rgba(232, 0, 28, 0.18) 0%, transparent 60%),
+                radial-gradient(ellipse at 20% 80%, rgba(232, 0, 28, 0.08) 0%, transparent 50%),
+                var(--black);
+        }
+
+        /* Grain overlay */
+        .hero-bg::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+            opacity: 0.4;
+            pointer-events: none;
+        }
+
+        /* Diagonal stripe accents */
+        .hero-stripes {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .hero-stripes::before {
+            content: '';
+            position: absolute;
+            top: -20%;
+            right: -5%;
+            width: 3px;
+            height: 130%;
+            background: var(--red);
+            transform: rotate(15deg);
+            opacity: 0.6;
+        }
+
+        .hero-stripes::after {
+            content: '';
+            position: absolute;
+            top: -20%;
+            right: 3%;
+            width: 1px;
+            height: 130%;
+            background: var(--red);
+            transform: rotate(15deg);
+            opacity: 0.25;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            animation: heroReveal 1s ease forwards;
+        }
+
+        @keyframes heroReveal {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-tag {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--red);
+            border: 1px solid rgba(232, 0, 28, 0.4);
+            padding: 8px 20px;
+            margin-bottom: 28px;
+            clip-path: polygon(6px 0%, 100% 0%, calc(100% - 6px) 100%, 0% 100%);
+            animation: heroReveal 1s 0.1s ease both;
+        }
+
+        .hero-title {
+            font-family: 'Anton', sans-serif;
+            font-size: clamp(72px, 12vw, 160px);
+            line-height: 0.88;
+            letter-spacing: -2px;
+            text-transform: uppercase;
+            animation: heroReveal 1s 0.2s ease both;
+        }
+
+        .hero-title .line-red {
+            color: var(--red);
+            display: block;
+            -webkit-text-stroke: 0px;
+        }
+
+        .hero-title .line-outline {
+            display: block;
+            color: transparent;
+            -webkit-text-stroke: 2px rgba(255, 255, 255, 0.15);
+        }
+
+        .hero-sub {
+            font-size: clamp(14px, 2vw, 18px);
+            font-weight: 300;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.5);
+            margin-top: 24px;
+            animation: heroReveal 1s 0.3s ease both;
+        }
+
+        .hero-sub strong {
+            color: var(--cream);
+            font-weight: 600;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            margin-top: 48px;
+            animation: heroReveal 1s 0.4s ease both;
+        }
+
+        .btn-primary {
+            background: var(--red);
+            color: var(--white);
+            font-family: 'DM Sans', sans-serif;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            padding: 16px 40px;
+            border: none;
+            text-decoration: none;
+            clip-path: polygon(10px 0%, 100% 0%, calc(100% - 10px) 100%, 0% 100%);
+            transition: background 0.2s, transform 0.2s;
+            display: inline-block;
+        }
+
+        .btn-primary:hover {
+            background: var(--red-bright);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--white);
+            font-family: 'DM Sans', sans-serif;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            padding: 16px 40px;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            text-decoration: none;
+            clip-path: polygon(10px 0%, 100% 0%, calc(100% - 10px) 100%, 0% 100%);
+            transition: border-color 0.2s, transform 0.2s;
+            display: inline-block;
+        }
+
+        .btn-outline:hover {
+            border-color: var(--red);
+            color: var(--red);
+            transform: translateY(-2px);
+        }
+
+        .hero-scroll {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            color: rgba(255, 255, 255, 0.3);
+            font-size: 10px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            animation: fadeInUp 1s 1s ease both;
+        }
+
+        .scroll-line {
+            width: 1px;
+            height: 40px;
+            background: linear-gradient(to bottom, rgba(232, 0, 28, 0.8), transparent);
+            animation: scrollPulse 1.5s ease infinite;
+        }
+
+        @keyframes scrollPulse {
+
+            0%,
+            100% {
+                opacity: 0.3;
+            }
+
+            50% {
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateX(-50%) translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(-50%) translateY(0);
+            }
+        }
+
+        /* MARQUEE BAND */
+        .marquee-band {
+            background: var(--red);
+            padding: 14px 0;
+            overflow: hidden;
+            white-space: nowrap;
+        }
+
+        .marquee-inner {
+            display: inline-flex;
+            gap: 0;
+            animation: marquee 18s linear infinite;
+        }
+
+        .marquee-inner span {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 20px;
+            letter-spacing: 4px;
+            padding: 0 40px;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .marquee-inner span.dot {
+            color: rgba(255, 255, 255, 0.4);
+            padding: 0 10px;
+        }
+
+        @keyframes marquee {
+            from {
+                transform: translateX(0);
+            }
+
+            to {
+                transform: translateX(-50%);
+            }
+        }
+
+        /* SECTION BASE */
+        section {
+            padding: 100px 60px;
+        }
+
+        .section-label {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--red);
+            margin-bottom: 16px;
+        }
+
+        .section-title {
+            font-family: 'Anton', sans-serif;
+            font-size: clamp(40px, 6vw, 80px);
+            line-height: 0.9;
+            text-transform: uppercase;
+            margin-bottom: 24px;
+        }
+
+        /* ABOUT */
+        .about {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .about-visual {
+            position: relative;
+        }
+
+        .about-card {
+            background: var(--charcoal);
+            border: 1px solid rgba(232, 0, 28, 0.2);
+            padding: 60px 50px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--red);
+        }
+
+        .about-card::after {
+            content: '"HITS DIFFERENT"';
+            font-family: 'Permanent Marker', cursive;
+            font-size: 64px;
+            color: rgba(232, 0, 28, 0.06);
+            position: absolute;
+            bottom: 20px;
+            right: -10px;
+            white-space: nowrap;
+            transform: rotate(-5deg);
+        }
+
+        .about-year {
+            font-family: 'Anton', sans-serif;
+            font-size: 120px;
+            line-height: 1;
+            color: rgba(232, 0, 28, 0.12);
+            position: absolute;
+            top: -20px;
+            right: 20px;
+            z-index: 0;
+        }
+
+        .about-text {
+            position: relative;
+            z-index: 1;
+            font-size: 18px;
+            line-height: 1.8;
+            color: rgba(255, 255, 255, 0.7);
+            font-weight: 300;
+        }
+
+        .about-text strong {
+            color: var(--cream);
+            font-weight: 600;
+        }
+
+        .about-text p+p {
+            margin-top: 20px;
+        }
+
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1px;
+            background: rgba(232, 0, 28, 0.2);
+            margin-top: 48px;
+            border: 1px solid rgba(232, 0, 28, 0.2);
+        }
+
+        .stat {
+            background: var(--charcoal);
+            padding: 30px 24px;
+            text-align: center;
+        }
+
+        .stat-num {
+            font-family: 'Anton', sans-serif;
+            font-size: 42px;
+            color: var(--red);
+            display: block;
+            line-height: 1;
+        }
+
+        .stat-label {
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.4);
+            margin-top: 6px;
+            display: block;
+        }
+
+        /* MENU SECTION */
+        .menu-section {
+            background: var(--charcoal);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .menu-section::before {
+            content: 'MENU';
+            font-family: 'Anton', sans-serif;
+            font-size: 300px;
+            line-height: 1;
+            color: rgba(255, 255, 255, 0.02);
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            white-space: nowrap;
+        }
+
+        .menu-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .menu-header {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            margin-bottom: 60px;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2px;
+        }
+
+        .menu-item {
+            background: var(--dark-gray);
+            padding: 40px 32px;
+            position: relative;
+            overflow: hidden;
+            transition: background 0.3s;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+        }
+
+        .menu-item:hover {
+            background: #222;
+        }
+
+        .menu-item::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--red);
+            transition: width 0.4s ease;
+        }
+
+        .menu-item:hover::after {
+            width: 100%;
+        }
+
+        .menu-item-emoji {
+            font-size: 40px;
+            margin-bottom: 16px;
+            display: block;
+        }
+
+        .menu-item-name {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 28px;
+            letter-spacing: 2px;
+            color: var(--white);
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .menu-item-desc {
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.45);
+            line-height: 1.6;
+        }
+
+        .menu-item-tag {
+            display: inline-block;
+            margin-top: 16px;
+            background: rgba(232, 0, 28, 0.15);
+            color: var(--red);
+            font-size: 10px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            padding: 4px 12px;
+            border: 1px solid rgba(232, 0, 28, 0.3);
+        }
+
+        .menu-item.featured {
+            background: var(--red);
+            border-color: var(--red);
+        }
+
+        .menu-item.featured .menu-item-desc {
+            color: rgba(255, 255, 255, 0.75);
+        }
+
+        .menu-item.featured::after {
+            background: var(--white);
+        }
+
+        .menu-item.featured .menu-item-tag {
+            background: rgba(0, 0, 0, 0.2);
+            color: var(--white);
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+
+        /* LOCATIONS */
+        .locations {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .locations-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2px;
+            margin-top: 60px;
+        }
+
+        .location-card {
+            background: var(--charcoal);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            padding: 50px 44px;
+            position: relative;
+            overflow: hidden;
+            transition: border-color 0.3s;
+        }
+
+        .location-card:hover {
+            border-color: rgba(232, 0, 28, 0.4);
+        }
+
+        .location-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--red);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s ease;
+        }
+
+        .location-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .loc-num {
+            font-family: 'Anton', sans-serif;
+            font-size: 80px;
+            line-height: 1;
+            color: rgba(232, 0, 28, 0.1);
+            position: absolute;
+            top: 20px;
+            right: 30px;
+        }
+
+        .loc-name {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 42px;
+            letter-spacing: 3px;
+            color: var(--white);
+            margin-bottom: 6px;
+        }
+
+        .loc-address {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.4);
+            letter-spacing: 1px;
+            margin-bottom: 28px;
+        }
+
+        .loc-hours {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .loc-hours-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .loc-hours-label {
+            color: rgba(255, 255, 255, 0.4);
+            letter-spacing: 1px;
+        }
+
+        .loc-hours-time {
+            color: var(--cream);
+            font-weight: 500;
+        }
+
+        .loc-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 24px;
+            padding: 8px 16px;
+            border: 1px solid rgba(232, 0, 28, 0.3);
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--red);
+        }
+
+        .loc-badge::before {
+            content: '●';
+            font-size: 8px;
+            animation: pulse 1.5s ease infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 0.4;
+            }
+
+            50% {
+                opacity: 1;
+            }
+        }
+
+        /* DELIVEROO SECTION */
+        .delivery-section {
+            background: var(--red);
+            text-align: center;
+            padding: 80px 60px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .delivery-section::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: repeating-linear-gradient(45deg,
+                    transparent,
+                    transparent 20px,
+                    rgba(0, 0, 0, 0.05) 20px,
+                    rgba(0, 0, 0, 0.05) 40px);
+        }
+
+        .delivery-inner {
+            position: relative;
+            z-index: 1;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .delivery-section .section-label {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .delivery-section .section-title {
+            color: var(--white);
+        }
+
+        .delivery-section p {
+            font-size: 17px;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 36px;
+            line-height: 1.7;
+        }
+
+        .btn-white {
+            background: var(--white);
+            color: var(--red);
+            font-family: 'DM Sans', sans-serif;
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            padding: 18px 48px;
+            border: none;
+            text-decoration: none;
+            clip-path: polygon(10px 0%, 100% 0%, calc(100% - 10px) 100%, 0% 100%);
+            display: inline-block;
+            transition: transform 0.2s;
+        }
+
+        .btn-white:hover {
+            transform: translateY(-3px);
+        }
+
+        /* INSTAGRAM */
+        .insta-section {
+            background: var(--black);
+        }
+
+        .insta-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .insta-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 40px;
+        }
+
+        .insta-handle {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 18px;
+            letter-spacing: 3px;
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        .insta-handle span {
+            color: var(--red);
+        }
+
+        .insta-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 3px;
+        }
+
+        .insta-tile {
+            aspect-ratio: 1;
+            background: var(--charcoal);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+        }
+
+        .insta-tile-inner {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            background: var(--dark-gray);
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.4s ease;
+        }
+
+        .insta-tile:hover .insta-tile-inner {
+            transform: scale(1.05);
+        }
+
+        .insta-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(232, 0, 28, 0.85);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 15px;
+            letter-spacing: 3px;
+            color: var(--white);
+        }
+
+        .insta-tile:hover .insta-overlay {
+            opacity: 1;
+        }
+
+        /* FOOTER */
+        footer {
+            background: var(--charcoal);
+            border-top: 1px solid rgba(232, 0, 28, 0.2);
+            padding: 60px 60px 40px;
+        }
+
+        .footer-top {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 60px;
+            padding-bottom: 50px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .footer-logo {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 48px;
+            letter-spacing: 6px;
+            color: var(--white);
+            line-height: 1;
+            margin-bottom: 16px;
+        }
+
+        .footer-logo span {
+            color: var(--red);
+        }
+
+        .footer-tagline {
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.35);
+            line-height: 1.7;
+        }
+
+        .footer-col-title {
+            font-size: 10px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.25);
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .footer-links {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .footer-links a {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.5);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .footer-links a:hover {
+            color: var(--red);
+        }
+
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 30px;
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.2);
+            letter-spacing: 1px;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 16px;
+        }
+
+        .social-btn {
+            width: 36px;
+            height: 36px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 14px;
+            text-decoration: none;
+            transition: border-color 0.2s, color 0.2s;
+            clip-path: polygon(4px 0%, 100% 0%, calc(100% - 4px) 100%, 0% 100%);
+        }
+
+        .social-btn:hover {
+            border-color: var(--red);
+            color: var(--red);
+        }
+
+        /* SCROLL REVEAL */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal-delay-1 {
+            transition-delay: 0.1s;
+        }
+
+        .reveal-delay-2 {
+            transition-delay: 0.2s;
+        }
+
+        .reveal-delay-3 {
+            transition-delay: 0.3s;
+        }
+
+        /* Fake food images using CSS art */
+        .food-visual {
+            width: 100%;
+            aspect-ratio: 4/3;
+            background: linear-gradient(135deg, #1a0a0a 0%, #2d0d0d 50%, #1a0a0a 100%);
+            border: 1px solid rgba(232, 0, 28, 0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 80px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .food-visual::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 50%;
+            background: linear-gradient(to top, rgba(232, 0, 28, 0.1), transparent);
+        }
+
+        @media (max-width: 900px) {
+            nav {
+                padding: 16px 24px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            section {
+                padding: 70px 24px;
+            }
+
+            .about {
+                grid-template-columns: 1fr;
+            }
+
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .locations-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .insta-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .footer-top {
+                grid-template-columns: 1fr 1fr;
+                gap: 40px;
+            }
+
+            .hero-btns {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Custom Cursor -->
+    <div class="cursor" id="cursor"></div>
+    <div class="cursor-ring" id="cursorRing"></div>
+
+    <!-- NAV -->
+    <nav id="nav">
+        <a href="#" class="nav-logo">
+            <img src="Screenshot 2026-03-31 152713.png" alt="PEPPERS" />
+        </a>
+        <ul class="nav-links">
+            <li><a href="#about">Our Story</a></li>
+            <li><a href="#menu">Menu</a></li>
+            <li><a href="#locations">Locations</a></li>
+            <li><a href="https://deliveroo.ae/menu/dubai/al-wasl/peppers-nashville-hot-chicken-restaurant?utm_campaign=organic&utm_medium=referrer&utm_source=menu_share&fbclid=PAZXh0bgNhZW0CMTEAc3J0AZhcHBfaWQMMjU2MjgxMDQwNTU4AAGnlaHS4q6NT0xx-lR4ETw6mBE3hT2zyvYDr7hpIHkGtEGduPIYLKAzqASVPMs_aem_HRPU4Iajj_eh_bLbdG__Lg"
+                    target="_blank" class="nav-cta">Order Now</a></li>
+        </ul>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-stripes"></div>
+        <div class="hero-content">
+            <div class="hero-tag">🔥 The OG Since 2019 — Dubai</div>
+            <h1 class="hero-title">
+                <span class="line-outline">Buttermilk</span>
+                <span class="line-red">Fried</span>
+                <span>Chicken</span>
+            </h1>
+            <p class="hero-sub">Hits Different. <strong>Every. Single. Time.</strong></p>
+            <div class="hero-btns">
+                <a href="#menu" class="btn-primary">Explore Menu</a>
+                <a href="#locations" class="btn-outline">Find Us</a>
+            </div>
+        </div>
+        <div class="hero-scroll">
+            <div class="scroll-line"></div>
+            <span>Scroll</span>
+        </div>
+    </section>
+
+    <!-- MARQUEE -->
+    <div class="marquee-band">
+        <div class="marquee-inner">
+            <span>BUTTERMILK FRIED CHICKEN</span><span class="dot">✦</span>
+            <span>DAR AL WASL</span><span class="dot">✦</span>
+            <span>AL DHAID</span><span class="dot">✦</span>
+            <span>DELIVEROO</span><span class="dot">✦</span>
+            <span>HITS DIFFERENT</span><span class="dot">✦</span>
+            <span>THE OG SINCE 2019</span><span class="dot">✦</span>
+            <span>BUTTERMILK FRIED CHICKEN</span><span class="dot">✦</span>
+            <span>DAR AL WASL</span><span class="dot">✦</span>
+            <span>AL DHAID</span><span class="dot">✦</span>
+            <span>DELIVEROO</span><span class="dot">✦</span>
+            <span>HITS DIFFERENT</span><span class="dot">✦</span>
+            <span>THE OG SINCE 2019</span><span class="dot">✦</span>
+        </div>
+    </div>
+
+    <!-- ABOUT -->
+    <section id="about">
+        <div class="about">
+            <div class="about-visual reveal">
+                <img src="Screenshot 2026-03-31 160619.png" alt="Delicious Food" class="food-visual">
+                <div class="stats-row">
+                    <div class="stat">
+                        <span class="stat-num">2019</span>
+                        <span class="stat-label">Est. Dubai</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-num">27K+</span>
+                        <span class="stat-label">Followers</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-num">2</span>
+                        <span class="stat-label">Locations</span>
+                    </div>
+                </div>
+            </div>
+            <div class="about-text-col reveal reveal-delay-2">
+                <div class="section-label">Our Story</div>
+                <h2 class="section-title">Born From<br><span style="color:var(--red)">Flavor.</span></h2>
+                <div class="about-card">
+                    <div class="about-year">19</div>
+                    <div class="about-text">
+                        <p>We didn't just open a chicken spot. We <strong>started a movement.</strong> Peppers brought
+                            the first authentic buttermilk fried chicken experience to Dubai — and it's been hitting
+                            different ever since.</p>
+                        <p>Every piece is <strong>brined, seasoned, and fried to perfection.</strong> No shortcuts. No
+                            compromises. Just real flavor that keeps you coming back.</p>
+                        <p>From our signature sandos to the crispy tenders — <strong>this is Dubai's fried
+                                chicken.</strong></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MENU -->
+    <section class="menu-section" id="menu">
+        <div class="menu-inner">
+            <div class="menu-header reveal">
+                <div>
+                    <div class="section-label">What We Do</div>
+                    <h2 class="section-title">The Menu</h2>
+                </div>
+                <p style="color:rgba(255,255,255,0.4); max-width:280px; font-size:14px; line-height:1.7;">
+                    Everything made with the OG buttermilk recipe. Bold. Crispy. Unforgettable.
+                </p>
+            </div>
+            <div class="menu-grid">
+                <div class="menu-item featured reveal">
+                    <span class="menu-item-emoji">🥪</span>
+                    <span class="menu-item-name">The Basic Sando</span>
+                    <p class="menu-item-desc">The one that started it all. Crispy buttermilk chicken, toasted bun, house
+                        sauce. No gimmicks — pure perfection.</p>
+                    <span class="menu-item-tag">⭐ Fan Favourite</span>
+                </div>
+                <div class="menu-item reveal reveal-delay-1">
+                    <span class="menu-item-emoji">🍗</span>
+                    <span class="menu-item-name">Crispy Tenders</span>
+                    <p class="menu-item-desc">Thick-cut, golden-fried buttermilk tenders. Dipping is a must.</p>
+                    <span class="menu-item-tag">Must Try</span>
+                </div>
+                <div class="menu-item reveal reveal-delay-2">
+                    <span class="menu-item-emoji">🌶️</span>
+                    <span class="menu-item-name">Nashville Fries</span>
+                    <p class="menu-item-desc">Make it complete. Loaded fries with Nashville-style heat and signature
+                        drizzle.</p>
+                    <span class="menu-item-tag">New Add-On</span>
+                </div>
+                <div class="menu-item reveal">
+                    <span class="menu-item-emoji">🍟</span>
+                    <span class="menu-item-name">Sides & Dips</span>
+                    <p class="menu-item-desc">Because every great sando needs a sidekick. Pick your flavour.</p>
+                    <span class="menu-item-tag">Mix & Match</span>
+                </div>
+                <div class="menu-item reveal reveal-delay-1">
+                    <span class="menu-item-emoji">🧃</span>
+                    <span class="menu-item-name">Drinks</span>
+                    <p class="menu-item-desc">Refresh between bites. Cold, crisp, and perfectly paired.</p>
+                    <span class="menu-item-tag">Cold & Fresh</span>
+                </div>
+                <div class="menu-item reveal reveal-delay-2">
+                    <span class="menu-item-emoji">📦</span>
+                    <span class="menu-item-name">Combo Deals</span>
+                    <p class="menu-item-desc">Sando + Tenders + Drink. Three picks, one favourite. What's yours?</p>
+                    <span class="menu-item-tag">Best Value</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- LOCATIONS -->
+    <section id="locations">
+        <div class="locations">
+            <div class="reveal">
+                <div class="section-label">Find Us</div>
+                <h2 class="section-title">Our<br><span style="color:var(--red)">Spots.</span></h2>
+            </div>
+            <div class="locations-grid">
+                <div class="location-card reveal reveal-delay-1">
+                    <div class="loc-num">01</div>
+                    <div class="loc-name">Dar Al Wasl</div>
+                    <div class="loc-address">📍 Dar Al Wasl, Dubai, UAE</div>
+                    <div class="loc-hours">
+                        <div class="loc-hours-row">
+                            <span class="loc-hours-label">DAILY HOURS</span>
+                            <span class="loc-hours-time">12:00 PM – 1:00 AM</span>
+                        </div>
+                        <div class="loc-hours-row">
+                            <span class="loc-hours-label">DELIVERY</span>
+                            <span class="loc-hours-time">Via Deliveroo</span>
+                        </div>
+                    </div>
+                    <div class="loc-badge">Open Now</div>
+                </div>
+                <div class="location-card reveal reveal-delay-2">
+                    <div class="loc-num">02</div>
+                    <div class="loc-name">Al Dhaid</div>
+                    <div class="loc-address">📍 Al Dhaid, Sharjah, UAE</div>
+                    <div class="loc-hours">
+                        <div class="loc-hours-row">
+                            <span class="loc-hours-label">DAILY HOURS</span>
+                            <span class="loc-hours-time">4:00 PM – 1:00 AM</span>
+                        </div>
+                        <div class="loc-hours-row">
+                            <span class="loc-hours-label">DELIVERY</span>
+                            <span class="loc-hours-time">Mirsal Only</span>
+                        </div>
+                    </div>
+                    <div class="loc-badge">Open Now</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DELIVERY CTA -->
+    <div class="delivery-section" id="delivery">
+        <div class="delivery-inner">
+            <div class="section-label">Order Online</div>
+            <h2 class="section-title" style="font-size: clamp(36px,6vw,72px); margin-bottom:20px;">
+                Craving It?<br>We Deliver.
+            </h2>
+            <p>Get your Peppers fix delivered straight to your door. Now delivering via Deliveroo from Dar Al Wasl — and
+                Mirsal from Al Dhaid.</p>
+            <a href="https://deliveroo.ae/menu/dubai/al-wasl/peppers-nashville-hot-chicken-restaurant?utm_campaign=organic&utm_medium=referrer&utm_source=menu_share&fbclid=PAZXh0bgNhZW0CMTEAc3J0AZhcHBfaWQMMjU2MjgxMDQwNTU4AAGnlaHS4q6NT0xx-lR4ETw6mBE3hT2zyvYDr7hpIHkGtEGduPIYLKAzqASVPMs_aem_HRPU4Iajj_eh_bLbdG__Lg"
+                target="_blank" class="btn-white">Order on Deliveroo →</a>
+        </div>
+    </div>
+
+    <!-- INSTAGRAM GRID -->
+    <section class="insta-section">
+        <div class="insta-inner">
+            <div class="insta-header reveal">
+                <div>
+                    <div class="section-label">Follow the Feed</div>
+                    <h2 class="section-title" style="font-size: clamp(32px,4vw,56px);">
+                        @peppers<span style="color:var(--red)">.ae</span>
+                    </h2>
+                </div>
+                <a href="https://instagram.com/peppers.ae" target="_blank" class="btn-outline"
+                    style="font-size:11px; padding:12px 28px;">
+                    Follow Us ↗
+                </a>
+            </div>
+            <div class="insta-grid reveal">
+                <div class="insta-tile">
+                    <img src="Screenshot 2026-03-31 155302.png" alt="Chicken Dish" class="insta-tile-inner">
+                    <div class="insta-overlay">THE OG PICKUP</div>
+                </div>
+                <div class="insta-tile">
+                    <img src="Screenshot 2026-03-31 155321.png" alt="Chicken Dish" class="insta-tile-inner">
+                    <div class="insta-overlay">88 OASIS</div>
+                </div>
+                <div class="insta-tile">
+                    <img src="Screenshot 2026-03-31 155348.png" alt="Chicken Dish" class="insta-tile-inner">
+                    <div class="insta-overlay">CRAVING IT?</div>
+                </div>
+                <div class="insta-tile">
+                    <img src="Screenshot 2026-03-31 155423.png" alt="Chicken Dish" class="insta-tile-inner">
+                    <div class="insta-overlay">FULL TABLE</div>
+                </div>
+                <div class="insta-tile">
+                    <img src="Screenshot 2026-03-31 155437.png" alt="Chicken Dish" class="insta-tile-inner">
+                    <div class="insta-overlay">NASHVILLE FRIES</div>
+                </div>
+                <div class="insta-tile">
+                    <img src="Screenshot 2026-03-31 155527.png" alt="Chicken Dish" class="insta-tile-inner">
+                    <div class="insta-overlay">THREE PICKS</div>
+                </div>
+                <div class="insta-tile">
+                    <img src="Screenshot 2026-03-31 155558.png" alt="Chicken Dish" class="insta-tile-inner">
+                    <div class="insta-overlay">BASIC LOVERS</div>
+                </div>
+                <div class="insta-tile">
+                    <img src="Screenshot 2026-03-31 155711.png" alt="Chicken Dish" class="insta-tile-inner">
+                    <div class="insta-overlay">AL DHAID IS LIVE</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-top">
+            <div>
+                <div class="footer-logo-img">
+                    <img src="Screenshot 2026-03-31 152713.png" alt="PEPPERS"
+                        style="height:52px; width:auto; border-radius:4px; filter:drop-shadow(0 2px 12px rgba(0,0,0,0.6));" />
+                </div>
+                <p class="footer-tagline">The OG Buttermilk Fried Chicken in Dubai.<br>Hits different since 2019.</p>
+            </div>
+            <div>
+                <div class="footer-col-title">Navigate</div>
+                <ul class="footer-links">
+                    <li><a href="#about">Our Story</a></li>
+                    <li><a href="#menu">Menu</a></li>
+                    <li><a href="#locations">Locations</a></li>
+                    <li><a href="#delivery">Order Online</a></li>
+                </ul>
+            </div>
+            <div>
+                <div class="footer-col-title">Locations</div>
+                <ul class="footer-links">
+                    <li><a href="#">Dar Al Wasl, Dubai</a></li>
+                    <li><a href="#">Al Dhaid, Sharjah</a></li>
+                </ul>
+            </div>
+            <div>
+                <div class="footer-col-title">Hours</div>
+                <ul class="footer-links">
+                    <li><a href="#">Dar Al Wasl: 12PM–1AM</a></li>
+                    <li><a href="#">Al Dhaid: 4PM–1AM</a></li>
+                    <li><a
+                            href="https://deliveroo.ae/menu/dubai/al-wasl/peppers-nashville-hot-chicken-restaurant?utm_campaign=organic&utm_medium=referrer&utm_source=menu_share&fbclid=PAZXh0bgNhZW0CMTEAc3J0YwZhcHBfaWQMMjU2MjgxMDQwNTU4AAGnlaHS4q6NT0xx-lR4ETw6mBE3hT2zyvYDr7hpIHkGtEGduPIYLKAzqASVPMs_aem_HRPU4Iajj_eh_bLbdG__Lg">Deliveroo
+                            Available</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>© 2026 PEPPERS. All rights reserved.</span>
+            <div class="footer-social">
+                <a href="https://instagram.com/peppers.ae" class="social-btn" target="_blank" title="Instagram">📸</a>
+                <a href="https://deliveroo.ae/menu/dubai/al-wasl/peppers-nashville-hot-chicken-restaurant?utm_campaign=organic&utm_medium=referrer&utm_source=menu_share&fbclid=PAZXh0bgNhZW0CMTEAc3J0YwZhcHBfaWQMMjU2MjgxMDQwNTU4AAGnlaHS4q6NT0xx-lR4ETw6mBE3hT2zyvYDr7hpIHkGtEGduPIYLKAzqASVPMs_aem_HRPU4Iajj_eh_bLbdG__Lg"
+                    class="social-btn" title="Deliveroo">🛵</a>
+                <a href="#" class="social-btn" title="Location">📍</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Cursor
+        const cursor = document.getElementById('cursor');
+        const cursorRing = document.getElementById('cursorRing');
+        document.addEventListener('mousemove', e => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+            setTimeout(() => {
+                cursorRing.style.left = e.clientX + 'px';
+                cursorRing.style.top = e.clientY + 'px';
+            }, 80);
+        });
+        document.querySelectorAll('a, button').forEach(el => {
+            el.addEventListener('mouseenter', () => {
+                cursor.style.width = '20px'; cursor.style.height = '20px';
+                cursorRing.style.width = '50px'; cursorRing.style.height = '50px';
+            });
+            el.addEventListener('mouseleave', () => {
+                cursor.style.width = '12px'; cursor.style.height = '12px';
+                cursorRing.style.width = '36px'; cursorRing.style.height = '36px';
+            });
+        });
+
+        // Sticky nav
+        window.addEventListener('scroll', () => {
+            document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 50);
+        });
+
+        // Scroll reveal
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+        }, { threshold: 0.15 });
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    </script>
+</body>
+
+</html>
